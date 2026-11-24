@@ -17,16 +17,15 @@ public class OrderController {
 
     @Autowired
     private OrderService orderService;
-
-    @PostMapping("/orders/place")
-    public ResponseEntity<OrderResponse> placeOrder(@RequestBody OrderRequest orderRequest) {
-        OrderResponse orderResponse = orderService.placeOrder(orderRequest);
-        return new ResponseEntity<>(orderResponse, HttpStatus.CREATED);
+    @PostMapping
+    public ResponseEntity<OrderResponse> placeOrder(@RequestBody OrderRequest request) {
+        OrderResponse response = orderService.placeOrder(request);
+        return ResponseEntity.ok(response);
     }
 
-    @GetMapping("/orders")
+    @GetMapping
     public ResponseEntity<List<OrderResponse>> getAllOrders() {
-        List<OrderResponse> orderResponseList = orderService.getAllOrderResponses();
-        return new ResponseEntity<>(orderResponseList, HttpStatus.OK);
+        return ResponseEntity.ok(orderService.getAllOrderResponses());
     }
+
 }
