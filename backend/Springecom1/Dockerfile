@@ -1,14 +1,21 @@
-# Use OpenJDK 21
-FROM eclipse-temurin:21-jdk
 
-# Set working directory
+# Stage 1: Build Spring Boot application
+FROM maven:3.9-eclipse-temurin-21 AS build
+
 WORKDIR /app
 
-# Copy the generated JAR
-COPY target/*.jar app.jar
+COPY pom.xml .
+COPY src ./src
 
-# Expose Spring Boot port
+RUN mvn clean package -DskipTests
+
+# Stage 2: Run Spring Boot application
+FROM eclipse-temurin:21-jre
+
+WORKDIR /app
+
+COPY --from=build /app/target/*.jar app.jar
+
 EXPOSE 8080
 
-# Run the application
-ENTRYPOINT ["java","-jar","app.jar"]
+ENTRYPOINT ["java", "-jar", "app.jar"]
